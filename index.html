@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box}
-html,body{height:100%;width:100%;margin:0;padding:0;overflow:hidden;background:transparent}
+html,body{height:100%;width:100%;margin:0;padding:0;overflow:hidden;background:#0a0e14}
 
 #fdl{
   --blue:#0068B1;--blue-dk:#004f87;--blue-lt:#e8f3fb;--blue-bd:#b8d9ef;
@@ -31,9 +31,9 @@ html,body{height:100%;width:100%;margin:0;padding:0;overflow:hidden;background:t
 #fdl .search input{flex:1;min-width:0;height:32px;font:600 12px var(--font);color:var(--text);border:1px solid var(--border);border-radius:2px;padding:0 8px;background:#fff;outline:none;-webkit-appearance:none;appearance:none}
 #fdl .search input::placeholder{font-weight:400;color:var(--muted)}
 #fdl .search input:focus{border-color:var(--blue)}
-#fdl .count{font-size:10px;font-weight:700;color:var(--blue);white-space:nowrap;background:var(--blue-lt);border:1px solid var(--blue-bd);border-radius:2px;padding:5px 8px}
 
-#fdl #map{grid-area:map;min-height:0;min-width:0;width:100%;height:100%;background:#eef0f2;outline:none;z-index:0}
+/* La carte : fond nocturne bleu nuit */
+#fdl #map{grid-area:map;min-height:0;min-width:0;width:100%;height:100%;background:#0d1520;outline:none;z-index:0}
 
 #fdl #list{grid-area:list;min-width:0;min-height:0;display:flex;flex-direction:row;gap:8px;padding:9px 12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;border-top:1px solid var(--border);background:#f7f9fb}
 #fdl .card{flex:0 0 82%;max-width:290px;height:100%;display:flex;gap:10px;padding:7px;background:#fff;border:1px solid var(--border);border-radius:2px;cursor:pointer;scroll-snap-align:start;min-width:0}
@@ -46,31 +46,38 @@ html,body{height:100%;width:100%;margin:0;padding:0;overflow:hidden;background:t
 #fdl .go{font-size:10px;font-weight:700;color:var(--blue);text-decoration:none}
 #fdl .empty{align-self:center;width:100%;text-align:center;font-size:12px;color:var(--muted)}
 
-/* pied de page / signature (toujours visible, y compris sur mobile) */
 #fdl footer{grid-area:foot;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 14px;background:var(--bg);border-top:1px solid var(--border-lt);font-size:9px;line-height:1.4;color:#b0b5bc;min-width:0}
 #fdl footer span{white-space:nowrap}
 #fdl footer .src{overflow:hidden;text-overflow:ellipsis;min-width:0}
 #fdl footer a{color:#b0b5bc;text-decoration:none}
 #fdl footer a:hover{color:var(--blue)}
 
-/* marqueurs */
-.pin{width:26px;height:26px;border-radius:50%;background:var(--blue,#0068B1);color:#fff;font:700 11px/22px 'Merriweather Sans',sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35),0 0 0 4px rgba(0,104,177,.22);transition:transform .15s}
-.pin.on{background:#004f87;transform:scale(1.3);box-shadow:0 1px 8px rgba(0,0,0,.4),0 0 0 6px rgba(0,104,177,.3)}
+/* Marqueurs : ils "brillent" sur le fond sombre */
+.pin{width:26px;height:26px;border-radius:50%;background:var(--blue,#0068B1);color:#fff;font:700 11px/22px 'Merriweather Sans',sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 0 12px rgba(0,104,177,.8), 0 0 24px rgba(0,104,177,.4), 0 1px 6px rgba(0,0,0,.5);transition:transform .15s, box-shadow .2s}
+.pin.on{background:#3a9ad9;transform:scale(1.3);box-shadow:0 0 16px rgba(0,104,177,1), 0 0 32px rgba(0,104,177,.6), 0 1px 8px rgba(0,0,0,.6)}
 
-/* popup (même style que l'exemple) */
-.leaflet-popup-content-wrapper{border-radius:2px!important;box-shadow:0 4px 24px rgba(0,0,0,.13)!important;padding:0!important;overflow:hidden;font-family:'Merriweather Sans',sans-serif!important;border:1px solid #e2e5e8!important}
+/* Popup */
+.leaflet-popup-content-wrapper{border-radius:2px!important;box-shadow:0 4px 24px rgba(0,0,0,.4)!important;padding:0!important;overflow:hidden;font-family:'Merriweather Sans',sans-serif!important;border:1px solid #2a3a50!important}
 .leaflet-popup-content{margin:0!important;width:220px!important}
 .leaflet-popup-tip-container{display:none}
 .leaflet-popup{margin-bottom:14px}
-.pop-img{width:100%;aspect-ratio:16/9;background:#dfe6ee center/cover no-repeat}
-.pop-b{padding:9px 12px 10px;background:#fff}
-.pop-b .n{font-size:12.5px;font-weight:700;color:#1a1a1a;line-height:1.3}
-.pop-b .a{font-size:9.5px;color:#6b7280;margin-top:2px;font-weight:300}
-.pop-b a{display:inline-block;margin-top:7px;font-size:10px;font-weight:700;color:#0068B1;background:#f0f7fd;border:1px solid #c6dff2;border-radius:2px;padding:3px 9px;text-decoration:none}
-.leaflet-container a.leaflet-popup-close-button{color:#fff;text-shadow:0 0 4px rgba(0,0,0,.7);top:4px;right:4px}
+.pop-img{width:100%;aspect-ratio:16/9;background:#1a2332 center/cover no-repeat}
+.pop-b{padding:9px 12px 10px;background:#1a2332}
+.pop-b .n{font-size:12.5px;font-weight:700;color:#f0f4f8;line-height:1.3}
+.pop-b .a{font-size:9.5px;color:#8a9bb0;margin-top:2px;font-weight:300}
+.pop-b a{display:inline-block;margin-top:7px;font-size:10px;font-weight:700;color:#7fc4ff;background:#1a2a3d;border:1px solid #2a4a6a;border-radius:2px;padding:3px 9px;text-decoration:none}
+.leaflet-container a.leaflet-popup-close-button{color:#fff;text-shadow:0 0 4px rgba(0,0,0,.9);top:4px;right:4px}
 .leaflet-container{font-family:'Merriweather Sans',sans-serif}
 
-/* grands écrans : liste verticale à droite */
+/* Le filtre nocturne */
+.leaflet-tile-pane {
+  filter: invert(1) hue-rotate(200deg) saturate(0.3) brightness(0.6) contrast(1.2);
+}
+
+/* Contrôles de zoom adaptés au fond sombre */
+.leaflet-control-zoom a{background:#1a2332!important;color:#c0d0e0!important;border-color:#2a3a50!important}
+.leaflet-control-zoom a:hover{background:#2a3a50!important}
+
 @media (min-width:900px){
   #fdl{
     grid-template-columns:minmax(0,1fr) 350px;
@@ -85,7 +92,6 @@ html,body{height:100%;width:100%;margin:0;padding:0;overflow:hidden;background:t
   #fdl .card{flex:0 0 auto;max-width:none;height:92px;scroll-snap-align:none}
   #fdl .thumb{flex-basis:76px}
 }
-/* petits mobiles */
 @media (max-width:440px){
   .leaflet-popup-content{width:180px!important}
   #fdl{grid-template-rows:auto auto minmax(0,1fr) 100px auto}
@@ -107,7 +113,6 @@ html,body{height:100%;width:100%;margin:0;padding:0;overflow:hidden;background:t
   </div>
   <div class="search">
     <input id="q" type="search" placeholder="Rechercher une œuvre, un lieu…" aria-label="Rechercher" autocomplete="off">
-    <span class="count" id="count"></span>
   </div>
   <div id="map"></div>
   <div id="list"></div>
@@ -117,36 +122,35 @@ html,body{height:100%;width:100%;margin:0;padding:0;overflow:hidden;background:t
   </footer>
 </div>
 
-<!-- DONNÉES : modifiées automatiquement par l'éditeur -->
 <script id="fdl-data" type="application/json">
 {"title":"La carte des œuvres","subtitle":"","items":[
-{"nom":"Nouvelle vague (2026)","adresse":"Gare Saint-Paul","lat":45.76615,"lng":4.82739,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/saint-paul.webp"},
-{"nom":"Saltatio Nuphaearum","adresse":"Musée Gadagne","lat":45.76405,"lng":4.82729,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/Gadagne_ENSACF.webp"},
-{"nom":"S.E.P.T.E.M.","adresse":"Cathédrale Saint-Jean","lat":45.76071,"lng":4.82742,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/SEPTEM_web.webp"},
-{"nom":"Vibraa","adresse":"Quai de Saône","lat":45.76109938180058,"lng":4.8282874445355946,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/VIBRAA_HORIZONTAL_300DPI.webp"},
-{"nom":"Twist & Shine","adresse":"Place Bellecour","lat":45.7580555798956,"lng":4.831459899236313,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/Twist%20%26%20Shine%201280x680_72.webp"},
-{"nom":"Pacific Palisades","adresse":"Fondation Bullukian","lat":45.75662,"lng":4.83113,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/Pacific%20Palisades%20Fondation%20Bullukian.webp"},
-{"nom":"Mission Lumignons, destination NGC2392","adresse":"Place Bellecour","lat":45.75762651230927,"lng":4.832835788961115,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/Lumignons%20du%20Coeur%202026%20-%20Place%20Bellecour%20%284k%29.webp"},
-{"nom":"La lumière de la vitesse","adresse":"Place Antonin-Poncet","lat":45.75623,"lng":4.83552,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/TGV-INOUI-1280x608px-02.webp"},
-{"nom":"Countdown","adresse":"Berges du Rhône","lat":45.75953811749741,"lng":4.840386155064298,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/countdown.webp"},
-{"nom":"Harp (la théorie des cordes)","adresse":"Place de la République","lat":45.76074,"lng":4.83571,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/harp.webp"},
-{"nom":"Level Up","adresse":"Place des Jacobins","lat":45.76051,"lng":4.83383,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/level_up.webp"},
-{"nom":"Echoes of Ice","adresse":"Quartier Grolée","lat":45.76186665538441,"lng":4.836872292720927,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/Echoes%20of%20Ice%20Lyon%2001.webp"},
-{"nom":"Paseo d’hiver (2026)","adresse":"Rue de la République","lat":45.76485,"lng":4.8359,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/paseo%20RUE%20DE%20LA%20REPUBLIQUE.webp"},
-{"nom":"Candelum","adresse":"Place d'Albon","lat":45.7647,"lng":4.83214,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/Candelum_WEB_paysage.webp"},
-{"nom":"GEO, machine lumineuse","adresse":"Quai Saint-Antoine","lat":45.76346,"lng":4.83202,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/Geo-pecherie.webp"},
-{"nom":"Le Carnaval des Animaux","adresse":"Place des Terreaux","lat":45.76749,"lng":4.83349,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/carnaval%20des%20animaux_Marche%20du%20Lion.webp"},
-{"nom":"Liquid Tiles","adresse":"Place Sathonay","lat":45.76898,"lng":4.83038,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/liquid-tiles.webp"},
-{"nom":"Sentinels (Underwater)","adresse":"Place Louis-Pradel","lat":45.76844,"lng":4.83651,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/Sentinel-Metz-1280x608_0.webp"},
-{"nom":"Livingaze","adresse":"Parc de la Tête-d'Or","lat":45.775761090113754,"lng":4.849255610939219,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/living-gaze.webp"},
-{"nom":"Whispering Mountains","adresse":"Parc de la Tête-d'Or","lat":45.776674416797476,"lng":4.84995406008787,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/Whispering%20Mountains%20DSCF9642%201280x608%20web%20photographer%20Julian%20Apse.webp"},
-{"nom":"Sunflowers for Vincent van Gogh","adresse":"Parc de la Tête-d'Or","lat":45.77985157549013,"lng":4.848296566223862,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/Zonnebloemen%20voor%20van%20Gogh%20-%20Hugo%20Vrijdag%2009%20lr.webp"},
-{"nom":"1 000 K...Δ","adresse":"Parc de la Tête-d'Or","lat":45.781216613099346,"lng":4.849191765268672,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/paysage%20300dpi%20CMJN.webp"},
-{"nom":"La roseraie aux oiseaux","adresse":"Parc de la Tête-d'Or","lat":45.782255760511426,"lng":4.850692675429051,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/roseraie-aux-oiseaux-%C2%A9Mourka.webp"},
-{"nom":"The Living Lamp Posts","adresse":"Boulevard des Belges","lat":45.77351,"lng":4.85101,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/Living%20Lamp%20Posts.webp"},
-{"nom":"Strobilophones","adresse":"Quai Saint-Antoine","lat":45.764576529966114,"lng":4.8315332141803475,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/strobilophones%20-%20Jens%20Veraa%204.webp"},
-{"nom":"Région des Lumières à Fourvière (2026)","adresse":"Basilique de Fourvière","lat":45.76228,"lng":4.82259,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/Fourviere_1280x608_300dpi.webp"},
-{"nom":"Saint-Saëns, le Carnaval immersif","adresse":"Pôle PIXEL","lat":45.75733,"lng":4.89924,"image":"https://www.fetedeslumieres.lyon.fr/sites/fdl/files/2026-10/Pixel_Carnaval_animaux_.webp"}]}
+{"nom":"Nouvelle vague (2026)","adresse":"Gare Saint-Paul","lat":45.76615,"lng":4.82739,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Nouvelle%20vague%20(2026).JPG"},
+{"nom":"Saltatio Nuphaearum","adresse":"Musée Gadagne","lat":45.76405,"lng":4.82729,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Saltatio%20Nuphaearum.jpg"},
+{"nom":"S.E.P.T.E.M.","adresse":"Cathédrale Saint-Jean","lat":45.76071,"lng":4.82742,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/S.E.P.T.E.M..JPG"},
+{"nom":"Vibraa","adresse":"Quai de Saône","lat":45.76109938180058,"lng":4.8282874445355946,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Vibraa.JPG"},
+{"nom":"Twist & Shine","adresse":"Place Bellecour","lat":45.7580555798956,"lng":4.831459899236313,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Twist%20%26%20Shine.JPG"},
+{"nom":"Pacific Palisades","adresse":"Fondation Bullukian","lat":45.75662,"lng":4.83113,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Pacific%20Palisades.JPG"},
+{"nom":"Mission Lumignons, destination NGC2392","adresse":"Place Bellecour","lat":45.75762651230927,"lng":4.832835788961115,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Mission%20Lumignons%2C%20destination%20NGC2392.JPG"},
+{"nom":"La lumière de la vitesse","adresse":"Place Antonin-Poncet","lat":45.75623,"lng":4.83552,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/La%20lumi%C3%A8re%20de%20la%20vitesse.JPG"},
+{"nom":"Countdown","adresse":"Berges du Rhône","lat":45.75953811749741,"lng":4.840386155064298,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Countdown.JPG"},
+{"nom":"Harp (la théorie des cordes)","adresse":"Place de la République","lat":45.76074,"lng":4.83571,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Harp%20(la%20th%C3%A9orie%20des%20cordes).JPG"},
+{"nom":"Level Up","adresse":"Place des Jacobins","lat":45.76051,"lng":4.83383,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Level%20Up.JPG"},
+{"nom":"Echoes of Ice","adresse":"Quartier Grolée","lat":45.76186665538441,"lng":4.836872292720927,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Echoes%20of%20Ice.JPG"},
+{"nom":"Paseo d’hiver (2026)","adresse":"Rue de la République","lat":45.76485,"lng":4.8359,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Paseo%20d%E2%80%99hiver.JPG"},
+{"nom":"Candelum","adresse":"Place d'Albon","lat":45.7647,"lng":4.83214,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Candelum.JPG"},
+{"nom":"GEO, machine lumineuse","adresse":"Quai Saint-Antoine","lat":45.76346,"lng":4.83202,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/GEO%2C%20machine%20lumineuse.JPG"},
+{"nom":"Le Carnaval des Animaux","adresse":"Place des Terreaux","lat":45.76749,"lng":4.83349,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Le%20Carnaval%20des%20Animaux.JPG"},
+{"nom":"Liquid Tiles","adresse":"Place Sathonay","lat":45.76898,"lng":4.83038,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Liquid%20Tiles.JPG"},
+{"nom":"Sentinels (Underwater)","adresse":"Place Louis-Pradel","lat":45.76844,"lng":4.83651,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Sentinels%20(Underwater).JPG"},
+{"nom":"Livingaze","adresse":"Parc de la Tête-d'Or","lat":45.775761090113754,"lng":4.849255610939219,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Livingaze.JPG"},
+{"nom":"Whispering Mountains","adresse":"Parc de la Tête-d'Or","lat":45.776674416797476,"lng":4.84995406008787,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Whispering%20Mountains.JPG"},
+{"nom":"Sunflowers for Vincent van Gogh","adresse":"Parc de la Tête-d'Or","lat":45.77985157549013,"lng":4.848296566223862,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Sunflowers%20for%20Vincent%20van%20Gogh.JPG"},
+{"nom":"1 000 K...Δ","adresse":"Parc de la Tête-d'Or","lat":45.781216613099346,"lng":4.849191765268672,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/1%20000%20K...%CE%94.JPG"},
+{"nom":"La roseraie aux oiseaux","adresse":"Parc de la Tête-d'Or","lat":45.782255760511426,"lng":4.850692675429051,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/La%20roseraie%20aux%20oiseaux.JPG"},
+{"nom":"The Living Lamp Posts","adresse":"Boulevard des Belges","lat":45.77351,"lng":4.85101,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/The%20Living%20Lamp%20Posts.JPG"},
+{"nom":"Strobilophones","adresse":"Quai Saint-Antoine","lat":45.764576529966114,"lng":4.8315332141803475,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Strobilophones.JPG"},
+{"nom":"Région des Lumières à Fourvière (2026)","adresse":"Basilique de Fourvière","lat":45.76228,"lng":4.82259,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/R%C3%A9gion%20des%20Lumi%C3%A8res%20%C3%A0%20Fourvi%C3%A8re%20(2026).JPG"},
+{"nom":"Saint-Saëns, le Carnaval immersif","adresse":"Pôle PIXEL","lat":45.75733,"lng":4.89924,"image":"https://raw.githubusercontent.com/lucasbe-lpr/fete-des-lumieres-2026/b07d0ceb506e8b4291ed1a71d13d640f24b8128e/img/Saint-Sa%C3%ABns%2C%20le%20Carnaval%20immersif.jpg"}]}
 </script>
 
 <script>
@@ -157,7 +161,6 @@ document.getElementById('title').textContent=D.title||'Fête des Lumières';
 document.getElementById('sub').textContent=D.subtitle||'';
 document.title=D.title||document.title;
 
-// visuel de secours (aucune photo fournie) : dégradé bleu généré
 function ph(i){var h=205+((i*13)%30);
   var s='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl('+h+',100%,35%)"/><stop offset="1" stop-color="hsl('+h+',80%,82%)"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><circle cx="200" cy="150" r="46" fill="#fff" fill-opacity=".35"/></svg>';
   return 'url("data:image/svg+xml,'+encodeURIComponent(s)+'")';}
@@ -195,7 +198,7 @@ items.forEach(function(it,i){
 });
 var empty=el('div','empty','Aucune œuvre ne correspond.');empty.hidden=true;list.appendChild(empty);
 
-function scrollToCard(c){ // défilement interne à la liste uniquement (ne fait pas bouger la page hôte)
+function scrollToCard(c){
   if(list.scrollWidth>list.clientWidth+2&&getComputedStyle(list).flexDirection==='row')
     list.scrollTo({left:c.offsetLeft-12,behavior:'smooth'});
   else list.scrollTo({top:c.offsetTop-list.offsetTop-9,behavior:'smooth'});
@@ -207,7 +210,7 @@ function select(i,fly){
   if(fly){map.setView(markers[i].getLatLng(),Math.max(map.getZoom(),16),{animate:true});markers[i].openPopup()}
 }
 
-var q=document.getElementById('q'),count=document.getElementById('count');
+var q=document.getElementById('q');
 function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function fit(pts){if(pts.length)map.fitBounds(L.latLngBounds(pts),{padding:[40,40],maxZoom:16})}
 function filter(){
@@ -217,7 +220,7 @@ function filter(){
     cards[i].style.display=ok?'':'none';
     if(ok){markers[i].addTo(map);n++;pts.push(markers[i].getLatLng())}else map.removeLayer(markers[i]);
   });
-  empty.hidden=n>0;count.textContent=n+' œuvre'+(n>1?'s':'');
+  empty.hidden=n>0;
   fit(pts);
 }
 q.addEventListener('input',filter);
